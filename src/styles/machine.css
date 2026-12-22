@@ -1,0 +1,84 @@
+/* Machine edition. One typeface, one weight of line, no decoration that is not data. */
+.machine {
+  --ground: #dbe5ec;
+  --ink: #1d0e12;
+  --wine: #6b1d2b;
+  --line: #9fb2c0;
+  --wash: #c5d4df;
+  --field: #fff;
+  --zero: #4d5f6d;
+  --one: #6b1d2b;
+  --mono: "Martian Mono Variable", ui-monospace, monospace;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 0.8125rem/1.75 var(--mono);
+  font-stretch: 87.5%;
+  min-height: 100vh;
+  padding: 0 clamp(1.1rem, 5vw, 5.5rem) 3rem;
+}
+[data-theme="dark"] .machine {
+  --ground: #10161b;
+  --ink: #dbe5ec;
+  --wine: #f08a9d;
+  --line: #33424e;
+  --wash: #24313b;
+  --field: #0a0f13;
+  --zero: #8398a8;
+  --one: #a83349;
+}
+/* Star chart */
+.machine > main, .machine > header, .machine > footer { position: relative; z-index: 1; }
+.chart svg { display: block; width: 100%; max-width: 60rem; margin-top: 1rem; }
+.chart .ring { fill: none; stroke: var(--line); }
+.chart polygon { fill: none; stroke: var(--line); transition: stroke 0.3s, fill 0.3s; }
+.chart polygon[data-on] { stroke: var(--wine); stroke-width: 2; fill: color-mix(in srgb, var(--wine) 14%, transparent); }
+.chart g circle { fill: var(--zero); }
+.chart g[data-on] circle { fill: var(--ink); }
+.chart text { font-size: 14px; fill: var(--zero); }
+.chart g[data-on] text { fill: var(--ink); font-weight: 700; }
+.chart .tabs { margin-top: 1rem; }
+@media (max-width: 720px) { .chart svg { width: calc(100% + 2.2rem); margin-inline: -1.1rem; } .chart text { display: none; } .chart g[data-on] text { display: block; font-size: 20px; } }
+
+.machine a { color: var(--wine); text-underline-offset: 0.25em; }
+.machine :focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.machine > header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.machine > header > svg { width: 26px; color: var(--wine); }
+.machine button { border: 1px solid var(--ink); background: none; padding: 0.4rem 0.8rem; }
+.machine button:hover { background: var(--wash); }
+.machine button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.machine > header > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.machine .toggles { display: flex; }
+.machine .toggles button { display: grid; place-items: center; width: 38px; padding: 0; font-size: 1rem; }
+.machine .toggles button + button { margin-left: -1px; }
+.machine .switch, .machine .tabs { display: flex; flex-wrap: wrap; }
+.machine .switch button + button, .machine .tabs button + button { margin-left: -1px; }
+.machine h1 { font-size: clamp(1.5rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.05em; margin: 3.5rem 0 0.8rem; }
+.machine h2 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 0.6rem; }
+.machine p { max-width: 72ch; }
+.machine section { margin-top: 3.5rem; }
+.machine p code { background: var(--wash); padding: 0.1em 0.35em; }
+.matrix-scroll { overflow-x: auto; margin-top: 1.2rem; }
+.matrix-scroll table { border-collapse: collapse; }
+.matrix-scroll thead th { height: 9.5rem; vertical-align: bottom; padding: 0 0 0.5rem; font-weight: 400; }
+.matrix-scroll thead th span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.matrix-scroll tbody th { text-align: left; font-weight: 700; padding-right: 1.4rem; position: sticky; left: 0; background: var(--ground); }
+.matrix-scroll tbody td { width: 2.6rem; min-width: 2.1rem; height: 2.6rem; text-align: center; border: 1px solid var(--line); color: var(--zero); }
+.matrix-scroll td[data-bit="1"] { background: var(--one); color: #fff; font-weight: 700; }
+.matrix-scroll tbody td:hover { outline: 2px solid var(--ink); outline-offset: -2px; }
+.matrix-scroll th[data-on] { color: var(--wine); text-decoration: underline; }
+.machine .command { display: flex; border: 1px solid var(--ink); margin: 1rem 0 1.5rem; max-width: 60rem; }
+.machine .command code { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 0.8rem 1rem; }
+.machine .command .copy { border-width: 0 0 0 1px; }
+.machine .match { max-width: 60rem; margin-top: 1rem; }
+.machine .match label { display: block; margin-bottom: 0.4rem; }
+.machine .match input { width: 100%; background: var(--field); border: 1px solid var(--ink); border-radius: 0; padding: 0.7rem 0.9rem; }
+.machine .match li { display: grid; grid-template-columns: 1.5rem 12rem 1fr; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.machine .match .score { margin-top: 0.8rem; font-weight: 700; }
+.file-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin: 1rem 0; }
+.machine pre { margin: 0; max-height: 34rem; overflow: auto; background: var(--field); border: 1px solid var(--ink); padding: 1.2rem; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.machine > footer { margin-top: 3rem; }
+@media (max-width: 720px) {
+  .machine .match li { grid-template-columns: 1.5rem 1fr; }
+  .machine .match li span:last-child { grid-column: 2; }
+  .machine .switch button { padding: 0.5rem; font-size: 0.75rem; }
+}

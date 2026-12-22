@@ -1,0 +1,24 @@
+/* Education flight path, shared by Modern and Classic. Colours come from the edition. */
+.flight { margin-top: 2.5rem; }
+.flight-map { position: relative; padding-bottom: 1.6rem; }
+.flight-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* No non-scaling-stroke here: it breaks the draw-in, which measures the path. */
+.flight-map path { fill: none; stroke: var(--fg); stroke-width: 2; }
+.flight-map circle { fill: var(--fg); }
+.flight-map .craft { fill: var(--flight); }
+.flight-map .ground, .flight-map .tick { stroke: var(--muted); vector-effect: non-scaling-stroke; }
+.flight-map .work-bar { stroke: var(--flight); stroke-width: 4; vector-effect: non-scaling-stroke; }
+.flight-map g { transition: opacity 0.25s; }
+.flight[data-pick] .flight-map g:not([data-on]) { opacity: 0.25; }
+.flight-map span { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.flight-key { margin-top: 0.8rem; max-width: 48rem; font-size: 0.875rem; color: var(--muted); }
+.flight ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); margin-top: 2.2rem; }
+.flight li { border-top: 2px solid var(--fg); padding-top: 1rem; }
+.flight-date { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.flight h3 { margin: 0.35rem 0 0.1rem; }
+.flight-title { font-weight: 600; margin-bottom: 0.6rem; }
+@media (max-width: 760px) {
+  .flight ol { grid-template-columns: 1fr; }
+  .flight-map path { stroke-width: 4.5; }
+  .flight-map span:nth-of-type(even) { display: none; }
+}

@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
-    "refresh": "node scripts/refresh.mjs"
+    "refresh": "node scripts/refresh.mjs",
+    "learn": "node scripts/learn.mjs",
+    "week": "node scripts/week.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -36,6 +38,7 @@
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
+    "marked": "^18.4.4",
     "vite": "^6.0.5"
   },
   "engines": {

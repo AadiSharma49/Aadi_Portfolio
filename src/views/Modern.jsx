@@ -11,7 +11,8 @@ import Flight from '../lib/Flight.jsx'
 import Scene from '../lib/Scene.jsx'
 import { Logo } from '../lib/logos.jsx'
 import ContactForm from './ContactForm.jsx'
-import MatchTool from './MatchTool.jsx'
+import Latest from '../blog/Latest.jsx'
+import McpNetwork from './McpNetwork.jsx'
 
 const loadMark = () => import('../lib/mark3d.js').then((m) => m.mountMark)
 const LAST = projects.length - 1
@@ -26,6 +27,7 @@ function Nav({ view, onView }) {
       <a className="nav-mark" href="#top" aria-label="Aaditya Sharma, back to top"><Mark /></a>
       <nav aria-label="Sections">
         {['Work', 'Education', 'Experience', 'Skills', 'Agents', 'Contact'].map((s) => <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>)}
+        <a href="/blog">Blog</a>
       </nav>
       <EditionSwitch view={view} onView={onView} />
       <Toggles />
@@ -268,12 +270,12 @@ function Agents({ onView, video }) {
       <Footage clip="cities" paused={!video} />
       <div>
         <h2 id="agents-h">Ask your agent about me</h2>
-        <p>Hiring and don’t want to read all this? The site has its own MCP server. Connect Claude Code or Cursor and ask if I fit the role. It answers from my real projects and jobs, and if I don’t have a skill it tells you.</p>
+        <p>Hiring and don’t want to read all this? The site has its own MCP server. Connect Claude Code or Cursor and ask if I fit the role. It answers from my real projects and jobs, and if I don’t have a skill it tells you. Try it below: that’s the real server.</p>
         <div className="command"><code>{mcpCommand}</code><CopyButton text={mcpCommand} /></div>
         <p>No MCP? Paste <a href="/llms.txt">llms.txt</a> into any chatbot. There’s also <a href="/profile.json">profile.json</a>, and my skills as 0s and 1s in <a href="/skills-matrix.json">skills-matrix.json</a>.</p>
         <button type="button" className="btn" onClick={() => onView('machine')}>See the machine version</button>
       </div>
-      <MatchTool />
+      <McpNetwork />
     </section>
   )
 }
@@ -293,7 +295,7 @@ function Contact() {
         </ul>
       </div>
       <ContactForm />
-      <p className="colophon">This site updates itself every day from my GitHub, npm and live projects. Last change: {niceDate(live.checked)}. Earth footage from NASA’s Goddard Space Flight Center, key sound by Joseph Sardin.</p>
+      <p className="colophon">This site updates itself every day from my GitHub, npm and live projects. Last change: {niceDate(live.checked)}.</p>
     </footer>
   )
 }
@@ -318,6 +320,7 @@ export default function Modern({ view, onView }) {
         <Education />
         <Experience />
         <Skills />
+        <section className="writing sky-tile" id="writing" aria-labelledby="writing-h"><h2 id="writing-h">Blog</h2><Latest /></section>
         <Agents onView={onView} video={video} />
       </main>
       <Contact />

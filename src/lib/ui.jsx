@@ -46,7 +46,7 @@ export function Toggles() {
   )
 }
 
-export function CopyButton({ text }) {
+export function CopyButton({ text, label = 'Copy' }) {
   const [state, setState] = useState('Copy')
   useEffect(() => {
     if (state === 'Copy') return
@@ -56,7 +56,7 @@ export function CopyButton({ text }) {
   return (
     <button type="button" className="copy" aria-live="polite"
       onClick={() => navigator.clipboard.writeText(text).then(() => setState('Copied'), () => setState('Select it by hand'))}>
-      {state}
+      {state === 'Copy' ? label : state}
     </button>
   )
 }

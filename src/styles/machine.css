@@ -26,6 +26,10 @@
   --zero: #8398a8;
   --one: #a83349;
 }
+.machine .net { --net-back: var(--ground); --net-field: var(--field); margin-top: 1rem; }
+[data-theme="light"] .machine .net { --net-pulse: #c8452a; }
+.machine .net-ask button[type="submit"] { background: var(--net-pulse); }
+
 /* Star chart */
 .machine > main, .machine > header, .machine > footer { position: relative; z-index: 1; }
 .chart svg { display: block; width: 100%; max-width: 60rem; margin-top: 1rem; }
@@ -69,16 +73,9 @@
 .machine .command { display: flex; border: 1px solid var(--ink); margin: 1rem 0 1.5rem; max-width: 60rem; }
 .machine .command code { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 0.8rem 1rem; }
 .machine .command .copy { border-width: 0 0 0 1px; }
-.machine .match { max-width: 60rem; margin-top: 1rem; }
-.machine .match label { display: block; margin-bottom: 0.4rem; }
-.machine .match input { width: 100%; background: var(--field); border: 1px solid var(--ink); border-radius: 0; padding: 0.7rem 0.9rem; }
-.machine .match li { display: grid; grid-template-columns: 1.5rem 12rem 1fr; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
-.machine .match .score { margin-top: 0.8rem; font-weight: 700; }
 .file-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin: 1rem 0; }
 .machine pre { margin: 0; max-height: 34rem; overflow: auto; background: var(--field); border: 1px solid var(--ink); padding: 1.2rem; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .machine > footer { margin-top: 3rem; }
 @media (max-width: 720px) {
-  .machine .match li { grid-template-columns: 1.5rem 1fr; }
-  .machine .match li span:last-child { grid-column: 2; }
   .machine .switch button { padding: 0.5rem; font-size: 0.75rem; }
 }

@@ -1,29 +1,17 @@
 // A small MCP server for this portfolio: JSON-RPC 2.0, no SDK, no state.
 // `handleRpc` is pure, so the endpoint, the tests and the page share it.
-import { person, projects, experience, skills } from "../data/profile.js";
+import { SITE, person, projects, experience } from "../data/profile.js";
+import learned from "../data/learned.js";
 import { profileJson } from "./formats.js";
+import { findSkill } from "./match.js";
 
 const PROTOCOLS = ["2025-06-18", "2025-03-26"];
 
-// Other names people use for the same skill.
-const ALIASES = {
-  "next": "nextjs", "node": "nodejs", "postgres": "postgresql", "js": "javascript", "ts": "typescript",
-  "py": "python", "tailwind": "tailwind", "modelcontextprotocol": "mcp", "retrievalaugmentedgeneration": "rag",
-  "vectorsearch": "pgvector", "claude": "claudecode", "reactjs": "react", "c": null,
-};
-const norm = (s) => String(s).toLowerCase().replace(/\+/g, "p").replace(/[^a-z0-9]/g, "");
-
-function findSkill(query) {
-  const q = norm(query);
-  if (!q) return null;
-  const id = q in ALIASES ? ALIASES[q] : q;
-  return skills.find((s) => s.id === id || norm(s.name) === q) ?? null;
-}
 
 /** Evidence for each requested skill. Says "not listed" instead of guessing. */
 export function matchSkills(requested) {
   const results = requested.map((query) => {
-    const skill = findSkill(query);
+    const skill = findSkill(query, learned.names);
     if (!skill) return { query, listed: false, projects: [], experience: [] };
     const word = new RegExp(`(^|[^a-z0-9])${skill.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`);
     return {
@@ -75,6 +63,12 @@ const TOOLS = [
       }
       return matchSkills(list);
     },
+  },
+  {
+    name: "get_improvements",
+    description: "How this server has improved itself: the names it learned, when, and its exam score before and after.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    run: () => ({ how: `${SITE}/blog/a-site-that-learns`, names: learned.names, refused: learned.refused, log: learned.log }),
   },
 ];
 

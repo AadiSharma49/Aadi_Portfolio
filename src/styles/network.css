@@ -1,0 +1,39 @@
+/* The MCP demo. Shared by Modern and Machine; each edition sets --net and --net-pulse. */
+.net { --net: currentColor; --net-pulse: #f0714c; }
+.net-ask label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+.net-ask > div { display: flex; max-width: 40rem; }
+.net-ask input { flex: 1; min-width: 0; padding: 0.75rem 0.9rem; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-right: 0; background: var(--net-field); border-radius: 0; color: inherit; }
+.net-ask button { border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: none; min-height: 40px; padding: 0.4rem 1rem; color: inherit; }
+.net-ask button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.net-ask button[type="submit"] { background: var(--net-pulse); border-color: var(--net-pulse); color: #1d0e12; font-weight: 650; padding-inline: 1.5rem; }
+.net-ask > p { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0 0; max-width: none; }
+.net-map { display: block; width: 100%; height: auto; margin: 1.5rem 0 1rem; overflow: visible; }
+.net-map path { fill: none; }
+.net-map .link { stroke: var(--net); stroke-width: 1; opacity: 0.16; }
+.net-map .live { stroke: var(--net-pulse); stroke-width: 1.8; }
+.net-map .packet { stroke: var(--net); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.1 200; stroke-dashoffset: 1; opacity: 0; animation: net-packet 3.4s linear infinite; }
+@keyframes net-packet { 0% { stroke-dashoffset: 0; opacity: 1; } 12% { stroke-dashoffset: -100; opacity: 1; } 12.1%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+.net-map circle { fill: var(--net-back); stroke: var(--net); stroke-width: 1.5; }
+.net-map .s4 circle { fill: var(--net); stroke: none; opacity: 0.4; }
+.net-map .node, .net-map circle { transition: fill 0.25s, stroke 0.25s, opacity 0.25s; transition-delay: inherit; }
+.net-map [data-on] circle { fill: var(--net-pulse); stroke: var(--net-pulse); opacity: 1; }
+.net-map text { font-size: 15px; fill: var(--net); paint-order: stroke; stroke: var(--net-back); stroke-width: 4px; stroke-linejoin: round; }
+.net-map .s0 text, .net-map .s1 text { font-size: 17px; font-weight: 700; }
+.net-map [data-on] text { font-weight: 700; }
+.net[data-busy] .s1 circle { animation: net-think 0.7s ease-in-out infinite alternate; }
+@keyframes net-think { to { stroke-width: 9; } }
+.net-answer dl { margin: 0; min-height: 7rem; }
+.net-answer dl > div { display: grid; grid-template-columns: minmax(7rem, 13rem) 1fr; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.net-answer dt { font-weight: 700; overflow-wrap: anywhere; }
+.net-answer dd { margin: 0; }
+.net-answer [data-listed="false"] { opacity: 0.78; }
+.net-answer .net-source { margin: 0.8rem 0; font-size: 0.875rem; }
+.net-answer summary { cursor: pointer; width: fit-content; }
+.net-answer pre { max-height: 22rem; overflow: auto; margin: 0.8rem 0 0; padding: 1rem; background: var(--net-field); font-size: 0.8125rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .net-map text { font-size: 19px; }
+  .net-map .s0 text, .net-map .s1 text { font-size: 22px; }
+  .net-map .s4 text { font-size: 17px; }
+  .net-answer dl > div { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .net * { animation: none !important; transition: none !important; } }

@@ -6,6 +6,11 @@ import { handleRpc, matchSkills } from '../src/agent/mcp.js'
 import { person, projects, skills } from '../src/data/profile.js'
 import live from '../src/data/live.js'
 import handler from '../api/mcp.js'
+import { judge } from '../src/agent/learn.js'
+import { findSkill } from '../src/agent/match.js'
+import learned from '../src/data/learned.js'
+import { festivalOn } from '../src/lib/festival.js'
+import { loadPosts, parsePost } from '../src/blog/load.js'
 
 const rpc = (method, params, id = 1) => handleRpc({ jsonrpc: '2.0', id, method, params })
 
@@ -48,7 +53,7 @@ test('agent files are complete and never contain a phone number', () => {
 test('MCP: handshake, tool list, ping and notifications', () => {
   assert.equal(rpc('initialize', { protocolVersion: '2025-03-26' }).result.protocolVersion, '2025-03-26')
   assert.equal(rpc('initialize', { protocolVersion: 'nope' }).result.protocolVersion, '2025-06-18')
-  assert.deepEqual(rpc('tools/list').result.tools.map((t) => t.name), ['get_profile', 'get_project', 'match_skills'])
+  assert.deepEqual(rpc('tools/list').result.tools.map((t) => t.name), ['get_profile', 'get_project', 'match_skills', 'get_improvements'])
   assert.deepEqual(rpc('ping').result, {})
   assert.equal(handleRpc({ jsonrpc: '2.0', method: 'notifications/initialized' }), null)
 })
@@ -87,4 +92,31 @@ test('endpoint: methods, malformed JSON and notifications', () => {
   assert.equal(call({ method: 'POST', get body() { throw new Error('Invalid JSON') } }).status, 400)
   assert.equal(call({ method: 'POST', body: { jsonrpc: '2.0', method: 'notifications/initialized' } }).status, 202)
   assert.equal(call({ method: 'POST', body: { jsonrpc: '2.0', id: 7, method: 'ping' } }).body.id, 7)
+})
+
+test('blog: every post loads, its images exist, and mistakes are named', () => {
+  const posts = loadPosts()
+  assert.ok(posts.length)
+  for (const p of posts) {
+    if (p.cover) assert.ok(existsSync(new URL(`../public${p.cover}`, import.meta.url)), p.cover)
+    for (const part of p.parts) if (part.play) assert.ok(['generations', 'network', 'learner', 'week'].includes(part.play), `${p.slug}: ${part.play}`)
+  }
+  assert.throws(() => parsePost('x', '---\ntitle: Hi\n---\nText'), /x: "date" is missing/)
+})
+
+test('learning keeps real names and refuses the rest', () => {
+  const p = (name, tag, used = 500) => ({ name, tag, used })
+  const { kept, refused } = judge([p('mongo', 'mongodb'), p('mongoo', 'mongodb', 2), p('javascript-dom', 'javascript'), p('java', 'javascript'), p('js', 'typescript'), p('dup', 'react'), p('constructor', 'python')], ['java', 'mongodb'])
+  assert.deepEqual(kept, { constructor: 'python', mongo: 'mongodb' })
+  assert.deepEqual(refused.map((r) => r.name), ['mongoo', 'javascript-dom', 'java', 'js'])
+  assert.equal(findSkill('constructor', {}), null)
+  assert.equal(findSkill('C', { c: 'cpp' }), null)
+  for (const n of ['Java', 'C', 'Kubernetes', 'ChatGPT']) assert.equal(findSkill(n, learned.names), null)
+  assert.equal(rpc('tools/call', { name: 'get_improvements' }).result.isError, undefined)
+})
+
+test('festivals start on their day only', () => {
+  const on = (y, m, d) => festivalOn(new Date(y, m - 1, d, 12))
+  assert.deepEqual([on(2027, 1, 1), on(2027, 1, 26), on(2027, 3, 22), on(2027, 10, 29), on(2027, 12, 25)], ['newyear', 'republic', 'holi', 'diwali', 'christmas'])
+  assert.deepEqual([on(2027, 1, 2), on(2027, 3, 21), on(2028, 3, 22), on(2026, 12, 23)], [null, null, null, null])
 })

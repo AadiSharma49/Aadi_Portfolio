@@ -6,7 +6,8 @@ import { agentFiles, fromBits, skillMatrix } from '../agent/formats.js'
 import { CopyButton, EditionSwitch, Mark, Toggles, niceDate } from '../lib/ui.jsx'
 import Sky from '../lib/Sky.jsx'
 import StarChart from './StarChart.jsx'
-import MatchTool from './MatchTool.jsx'
+import Latest from '../blog/Latest.jsx'
+import McpNetwork from './McpNetwork.jsx'
 
 const matrix = skillMatrix()
 const files = agentFiles()
@@ -56,10 +57,16 @@ export default function Machine({ view, onView }) {
 
         <section aria-labelledby="mcp-h">
           <h2 id="mcp-h">MCP server</h2>
-          <p>It has three read-only tools over Streamable HTTP: <code>get_profile</code>, <code>get_project</code> and <code>match_skills</code>.</p>
+          <p>It has four read-only tools over Streamable HTTP: <code>get_profile</code>, <code>get_project</code>, <code>match_skills</code> and <code>get_improvements</code>.</p>
           <div className="command"><code>{command}</code><CopyButton text={command} /></div>
-          <p>This is <code>match_skills</code>, running right here:</p>
-          <MatchTool />
+          <p>This is the server itself. Send it something and watch where the answer comes from:</p>
+          <McpNetwork />
+        </section>
+
+        <section aria-labelledby="blog-h">
+          <h2 id="blog-h">Blog</h2>
+          <p>Every post is plain HTML too, and there’s an <a href="/blog/rss.xml">RSS feed</a>.</p>
+          <Latest />
         </section>
 
         <section aria-labelledby="files-h">

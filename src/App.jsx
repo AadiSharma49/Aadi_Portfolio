@@ -4,6 +4,7 @@ import Classic from './views/Classic.jsx'
 import Machine from './views/Machine.jsx'
 
 import { startKeyClicks } from './lib/keyclick.js'
+import { hideWhileScrolling } from './lib/hideWhileScrolling.js'
 import { sweep } from './lib/sweep.js'
 
 const VIEWS = { modern: Modern, classic: Classic, machine: Machine }
@@ -39,6 +40,7 @@ export default function App() {
 
   useEffect(() => { document.documentElement.dataset.view = view }, [view])
   useEffect(startKeyClicks, [])
+  useEffect(hideWhileScrolling, [])
 
   const View = VIEWS[view]
   return <View view={view} onView={choose} />

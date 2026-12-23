@@ -29,17 +29,24 @@ jobs:
       - run: npm run refresh
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # Learns new names for my skills, then writes the weekly post. Neither may stop the refresh.
+      - run: npm run learn
+        continue-on-error: true
+      - run: npm run week
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       # Never publish data that breaks the site.
       - run: npm test
       - run: npm run build
       - name: Commit if something changed
         run: |
-          if git diff --quiet -- src/data/live.js; then
+          git add src/data/live.js src/data/learned.js content/blog
+          if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/live.js
           git commit -m "chore: refresh live data"
           git push

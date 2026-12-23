@@ -1,3 +1,4 @@
+import Latest from '../blog/Latest.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import { FaHorse } from 'react-icons/fa'
@@ -145,7 +146,7 @@ export default function Classic({ view, onView }) {
       <header className="top">
         <div className="wrap">
           <a className="name" href="#hero">{person.name}</a>
-          <nav aria-label="Sections">{NAV.map((n) => <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>)}</nav>
+          <nav aria-label="Sections">{NAV.map((n) => <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>)}<a href="/blog">Blog</a></nav>
           <div className="icons">
             <Away href={github} aria-label="GitHub"><FiGithub /></Away>
             <Away href={linkedin} aria-label="LinkedIn"><FiLinkedin /></Away>
@@ -209,6 +210,10 @@ export default function Classic({ view, onView }) {
               </Rise>
             ))}
           </div>
+        </Section>
+
+        <Section id="writing" label="Blog" title="Things I wrote down.">
+          <Latest />
         </Section>
       </main>
 

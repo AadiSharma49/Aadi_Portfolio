@@ -16,7 +16,7 @@ export const person = {
     github: "https://github.com/AadiSharma49",
     linkedin: "https://www.linkedin.com/in/aaditya-sharma-978163250/",
     x: "https://twitter.com/aaditya61793474",
-    instagram: "https://www.instagram.com/aaditya_sharma_2024/",
+    instagram: "https://www.instagram.com/aaditya_sharma_2026/",
   },
 };
 

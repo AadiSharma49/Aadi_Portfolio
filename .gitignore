@@ -29,3 +29,28 @@ dist-ssr
 .next
 .vercel
 coverage
+
+# Pictures, clips and sounds stay on my laptop.
+# Media the site already uses is tracked, so it keeps working.
+# To add a new one on purpose: git add -f <file>
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[wW][eE][bB][pP]
+*.[gG][iI][fF]
+*.[aA][vV][iI][fF]
+*.[hH][eE][iI][cC]
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[mM][pP]3
+*.[wW][aA][vV]
+*.[mM]4[aA]
+
+# Old files the site doesn't use
+/src/assets/
+/public/Logo.svg
+/public/my_logo.svg
+/public/vite.svg

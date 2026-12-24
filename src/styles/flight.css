@@ -1,4 +1,4 @@
-/* Education flight path, shared by Modern and Classic. Colours come from the edition. */
+/* Education drawn to scale. See lib/Flight.jsx. */
 .flight { margin-top: 2.5rem; }
 .flight-map { position: relative; padding-bottom: 1.6rem; }
 .flight-map svg { display: block; width: 100%; height: auto; overflow: visible; }

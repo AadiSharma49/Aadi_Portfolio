@@ -1,18 +1,15 @@
 # Aaditya Sharma, portfolio
 
-One portfolio in three editions, built from one data file.
+One page for two readers, built from one data file.
 
-| Edition | URL | For |
+| View | Where | For |
 | --- | --- | --- |
-| Modern | `/` | People. NASA footage, a ringed 3D mark, and one planet per project |
-| Classic | `/?view=classic` | The earlier portfolio on one page, with a moving star field. Prints cleanly |
-| Machine | `/?view=machine` | Agents. A star chart of skills, a 0/1 matrix, JSON, binary text and an MCP server |
+| Human | `/` | People. Thin lines, a dock of my apps, real screenshots |
+| Agent | `/?view=agent` | AI agents. The same facts as JSON, a 0/1 matrix, plain text and an MCP server you can try |
 
-Live: https://aadi-dev-aadisharma49s-projects.vercel.app/
+The switch in the top bar changes the view and keeps your place on the page.
 
-## Change the content
-
-Edit `src/data/profile.js`. Every edition, `llms.txt`, `profile.json` and the MCP server read from it.
+Edit `src/data/profile.js`. Both views, `llms.txt`, `profile.json` and the MCP server read from it.
 To replace the CV, overwrite `public/Aaditya_Sharma_Resume.pdf`.
 Project images live in `public/work`.
 
@@ -35,22 +32,20 @@ The picture is drawn in code (`src/blog/Cover.jsx`). To use your own, add `cover
 interactive piece there; new ones go in `PLAY` in `src/blog/Blog.jsx`. The build makes a real HTML page per post, the RSS feed
 and the sitemap entries.
 
-## Theme, sound and video
+## Theme and sound
 
-- Dark is the default. The sun or moon button switches every edition and is remembered.
+- Light is the default. The sun or moon button switches it, and the choice is remembered.
 - Each click plays one of three MacBook key presses. The speaker button turns it off.
-- The background video plays only while it is on screen, and never for visitors who ask for reduced motion.
 
-Credits: the views of Earth are from "The Secrets behind Earth's Multi-colored Glow",
-[NASA's Goddard Space Flight Center](https://images.nasa.gov/details/GSFC_20181022_ICON_m12902_Airglow). NASA does not endorse this site.
 Key sound "Slow MacBook keyboard #2" by Joseph Sardin,
 [BigSoundBank](https://bigsoundbank.com/slow-macbook-keyboard-2-s1727.html) (CC0).
 
 ## How it updates itself
 
-`.github/workflows/refresh.yml` runs every day. It reads GitHub, npm and the live project sites, writes
+`.github/workflows/refresh.yml` runs every hour. It reads GitHub, npm and the live project sites, writes
 `src/data/live.js`, runs the tests and the build, and commits only if something changed. Vercel deploys the commit.
 New public repositories with a real description and newly merged pull requests appear without any editing.
+Merged pull requests are also looked up on GitHub when someone opens the page (`src/lib/fresh.js`), so a new one shows right away.
 
 Run it by hand with `npm run refresh`, or from the Actions tab.
 
@@ -88,4 +83,4 @@ npm run lint
 npm run build
 ```
 
-React, Vite, Three.js, Framer Motion and Lenis. MIT licence.
+React, Vite and Framer Motion. MIT licence.

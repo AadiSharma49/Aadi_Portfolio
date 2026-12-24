@@ -5,7 +5,8 @@ name: Refresh live data
 
 on:
   schedule:
-    - cron: "17 2 * * *" # every day, 07:47 IST
+    - cron: "47 * * * *" # every hour: new pull requests, repos and what is online
+    - cron: "17 2 * * *" # every day, 07:47 IST: also learning and the weekly post
   workflow_dispatch:
 
 permissions:
@@ -31,8 +32,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       # Learns new names for my skills, then writes the weekly post. Neither may stop the refresh.
       - run: npm run learn
+        if: github.event.schedule != '47 * * * *'
         continue-on-error: true
       - run: npm run week
+        if: github.event.schedule != '47 * * * *'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}

@@ -1,6 +1,6 @@
 // A small MCP server for this portfolio: JSON-RPC 2.0, no SDK, no state.
 // `handleRpc` is pure, so the endpoint, the tests and the page share it.
-import { SITE, person, projects, experience } from "../data/profile.js";
+import { SITE, person, projects, experience, usedIn } from "../data/profile.js";
 import learned from "../data/learned.js";
 import { profileJson } from "./formats.js";
 import { findSkill } from "./match.js";
@@ -18,7 +18,7 @@ export function matchSkills(requested) {
       query,
       listed: true,
       skill: skill.name,
-      projects: projects.filter((p) => p.stack.includes(skill.id)).map((p) => p.name),
+      projects: usedIn(skill.id).map((p) => p.name),
       experience: experience.filter((e) => e.points.some((t) => word.test(t.toLowerCase()))).map((e) => e.org),
     };
   });

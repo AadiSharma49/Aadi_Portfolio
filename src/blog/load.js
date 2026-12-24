@@ -16,9 +16,17 @@ export function parsePost(slug, source) {
   if (!/^\d{4}-\d\d-\d\d$/.test(meta.date)) throw new Error(`${slug}: write the date like 2026-12-23`)
   const words = body.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length
   // A line like ::network:: becomes something to play with.
-  const parts = body.split(/^::(\w+)::$/m).map((text, i) => (i % 2 ? { play: text } : { html: marked.parse(text) }))
+  // Headings get an id, so the list of contents can link to them.
+  const heads = []
+  const html = (text) => marked.parse(text).replace(/<h2>(.*?)<\/h2>/g, (_, inner) => {
+    const plain = inner.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    const id = plain.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `part-${heads.length + 1}`
+    heads.push({ id, text: plain })
+    return `<h2 id="${id}">${inner}</h2>`
+  })
+  const parts = body.split(/^::(\w+)::$/m).map((text, i) => (i % 2 ? { play: text } : { html: html(text) }))
   if (meta.data) meta.data = JSON.parse(meta.data)
-  return { slug, ...meta, auto: meta.auto === 'true', minutes: Math.max(1, Math.round(words / 220)), parts }
+  return { slug, ...meta, auto: meta.auto === 'true', minutes: Math.max(1, Math.round(words / 220)), heads, parts }
 }
 
 /** Newest first. A post with `draft: true` is left out. */

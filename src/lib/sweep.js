@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom'
 export function sweep(change) {
   const apply = () => flushSync(change)
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (document.startViewTransition && !still) document.startViewTransition(apply)
-  else apply()
+  if (!document.startViewTransition || still) return apply()
+  // A second change during the wipe skips the first one. The page is still right, so that is no error.
+  document.startViewTransition(apply).ready.catch(() => {})
 }

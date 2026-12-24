@@ -3,7 +3,7 @@ import '../styles/blog.css'
 import Cover from './Cover.jsx'
 import { niceDate } from '../lib/ui.jsx'
 
-/** The newest posts, for the home page of each edition. */
+/** The newest posts, for the home page, in both views. */
 // At most one of the weekly posts, so they never push out the ones I wrote.
 const shown = [...posts.filter((p) => !p.auto).slice(0, 3), ...posts.filter((p) => p.auto).slice(0, 1)]
 

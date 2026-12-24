@@ -1,4 +1,4 @@
-// The one place to edit. Every edition of the site (modern, classic, machine),
+// The one place to edit. Both views of the site (human and agent),
 // llms.txt, profile.json, the skill matrix and the MCP endpoint read from here.
 
 export const SITE = "https://aadi-dev-aadisharma49s-projects.vercel.app";
@@ -20,7 +20,8 @@ export const person = {
   },
 };
 
-// `stack` entries must match a skill `id` below; the matrix is built from them.
+// `stack` is what the app runs on, `tools` are the AI tools I used while building it.
+// Both must match a skill `id` below; the matrix is built from them.
 export const projects = [
   {
     id: "mnemo",
@@ -36,6 +37,7 @@ export const projects = [
       "Nothing is saved as memory until you say yes, and secrets get masked when you export.",
     ],
     stack: ["typescript", "react", "nextjs", "tailwind", "postgresql", "prisma", "gemini", "rag", "pgvector", "mcp"],
+    tools: ["claudecode"],
     url: "https://mnemo-os-three.vercel.app/",
     repo: "Mnemo",
     image: "/work/mnemo.webp",
@@ -56,6 +58,7 @@ export const projects = [
       "It's on npm as @aadi49/preflight, with 87 tests passing.",
     ],
     stack: ["javascript", "typescript", "nodejs", "babel", "npm", "githubactions"],
+    tools: ["claudecode", "codex"],
     url: "https://preflight-umber.vercel.app/",
     repo: "preflight",
     npm: "@aadi49/preflight",
@@ -77,6 +80,7 @@ export const projects = [
       "You can export the results as DPO and LoRA training data.",
     ],
     stack: ["python", "typescript", "fastapi", "react", "nextjs", "postgresql", "redis", "docker", "mcp"],
+    tools: ["claudecode", "opencode"],
     url: "https://kinfold-two.vercel.app/",
     repo: "Kinfold",
     image: "/work/kinfold.webp",
@@ -97,6 +101,7 @@ export const projects = [
       "Apps, timers, reminders and system controls still work when the internet is down.",
     ],
     stack: ["typescript", "react", "electron", "webrtc", "huggingface"],
+    tools: ["opencode", "deepseek", "codex"],
     url: "https://senti-kappa.vercel.app/",
     repo: "Senti",
     image: "/work/sentinel.webp",
@@ -117,6 +122,7 @@ export const projects = [
       "Streaming apps block re-streaming with DRM, so for those I sync the people and leave the video alone.",
     ],
     stack: ["javascript", "nodejs", "express", "socketio", "webrtc"],
+    tools: [],
     url: "https://popsync.onrender.com/",
     repo: "popsync",
     image: "/work/popsync.webp",
@@ -253,4 +259,6 @@ export const skillGroups = [
 
 export const skills = skillGroups.flatMap((g) => g.skills.map((s) => ({ ...s, group: g.name })));
 export const skillName = (id) => skills.find((s) => s.id === id)?.name ?? id;
-export const usedIn = (id) => projects.filter((p) => p.stack.includes(id));
+/** Everything behind a project: its stack and the AI tools it was built with. */
+export const usedBy = (p) => [...p.stack, ...p.tools];
+export const usedIn = (id) => projects.filter((p) => usedBy(p).includes(id));

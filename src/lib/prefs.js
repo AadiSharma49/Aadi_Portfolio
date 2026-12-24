@@ -1,4 +1,4 @@
-// Theme and sound, shared by all three editions and remembered between visits.
+// Theme and sound, shared by every page and remembered between visits.
 import { useSyncExternalStore } from 'react'
 import { sweep } from './sweep.js'
 
@@ -6,7 +6,7 @@ const read = (key) => { try { return localStorage.getItem(key) } catch { return 
 const write = (key, value) => { try { localStorage.setItem(key, value) } catch { /* private mode */ } }
 
 let prefs = {
-  theme: read('theme') === 'light' ? 'light' : 'dark',
+  theme: read('theme') === 'dark' ? 'dark' : 'light',
   sound: read('sound') !== 'off',
 }
 const listeners = new Set()

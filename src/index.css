@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-:root { color-scheme: dark; background: #14090c; }
-:root[data-theme="light"] { color-scheme: light; background: #f4eeef; }
+:root { color-scheme: light; background: #fff; }
+:root[data-theme="dark"] { color-scheme: dark; background: #1c1c1e; }
 body { margin: 0; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -12,7 +12,7 @@ button { cursor: pointer; }
 h1, h2, h3 { text-wrap: balance; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Changing edition: the new page is cut in along the slope of the mark (2 up, 1 across). */
+/* Changing view or theme: the new page is cut in along the slope of the mark (2 up, 1 across). */
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { mix-blend-mode: normal; animation: cut-in 0.85s cubic-bezier(0.7, 0, 0.2, 1) both; }
 @keyframes cut-in {

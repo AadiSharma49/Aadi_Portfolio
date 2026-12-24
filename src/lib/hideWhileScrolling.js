@@ -1,10 +1,9 @@
 /**
- * Phones only. While a finger scrolls, up or down, the logo, menus and buttons that float
- * over the page move away. They come back when the scrolling stops, or at the top.
+ * Phones only. While a finger scrolls, up or down, the top bar moves away. It comes back when the scrolling stops, or at the top.
  * What moves, and where to, is at the end of styles/blog.css.
  */
 export function hideWhileScrolling() {
-  const phone = window.matchMedia('(max-width: 900px) and (pointer: coarse)')
+  const phone = window.matchMedia('(max-width: 1080px) and (pointer: coarse)')
   const root = document.documentElement
   let last = window.scrollY
   let back

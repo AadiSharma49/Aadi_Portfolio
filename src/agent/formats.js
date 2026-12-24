@@ -1,6 +1,6 @@
 // Machine-readable forms of the profile. Pure functions, shared by the build,
-// the MCP endpoint and the machine edition of the site.
-import { SITE, person, projects, experience, education, skillGroups, skills, skillName } from "../data/profile.js";
+// the MCP endpoint and the agent view of the site.
+import { SITE, person, projects, experience, education, skillGroups, skills, skillName, usedBy } from "../data/profile.js";
 import live from "../data/live.js";
 
 const abs = (path) => (path.startsWith("/") ? SITE + path : path);
@@ -18,6 +18,7 @@ export function profileJson() {
       summary: p.description,
       highlights: p.points,
       stack: p.stack.map(skillName),
+      builtWith: p.tools.map(skillName),
       url: p.url,
       source: repoUrl(p),
       npm: p.npm,
@@ -34,13 +35,13 @@ export function profileJson() {
 
 /** One row per project, one column per skill that a project uses. 1 = used. */
 export function skillMatrix() {
-  const columns = skills.filter((s) => projects.some((p) => p.stack.includes(s.id)));
+  const columns = skills.filter((s) => projects.some((p) => usedBy(p).includes(s.id)));
   return {
     description: "Binary project-by-skill matrix. rows[i].bits[j] is 1 when project i uses columns[j].",
     columns: columns.map((s) => s.name),
     rows: projects.map((p) => ({
       project: p.name,
-      bits: columns.map((s) => (p.stack.includes(s.id) ? 1 : 0)),
+      bits: columns.map((s) => (usedBy(p).includes(s.id) ? 1 : 0)),
     })),
   };
 }
@@ -65,7 +66,7 @@ ${projects
 
 ${p.description}
 
-${list([...p.points, `Stack: ${p.stack.map(skillName).join(", ")}`, `Site: ${p.url}`, `Source: ${repoUrl(p)}`])}`,
+${list([...p.points, `Stack: ${p.stack.map(skillName).join(", ")}`, ...(p.tools.length ? [`AI tools I built it with: ${p.tools.map(skillName).join(", ")}`] : []), `Site: ${p.url}`, `Source: ${repoUrl(p)}`])}`,
   )
   .join("\n\n")}
 
@@ -138,7 +139,7 @@ export const agentFiles = () => ({
   "skills-matrix.json": JSON.stringify(skillMatrix()),
   "profile.bits.txt": profileBits(),
   "robots.txt": `User-agent: *\nAllow: /\n\n# Agents: start at ${SITE}/llms.txt\nSitemap: ${SITE}/sitemap.xml\n`,
-  "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/?view=classic", "/?view=machine"]
+  "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/?view=agent"]
     .map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${live.checked}</lastmod></url>`)
     .join("")}</urlset>\n`,
 });

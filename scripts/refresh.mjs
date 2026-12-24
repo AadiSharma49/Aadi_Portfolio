@@ -1,8 +1,9 @@
 // Pulls public facts about the work into src/data/live.js.
-// Run by .github/workflows/refresh.yml every day; run locally with `npm run refresh`.
+// Run by .github/workflows/refresh.yml every hour; run locally with `npm run refresh`.
 // If GitHub cannot be reached, the script fails and the last good data stays in place.
 import { readFile, writeFile } from "node:fs/promises";
 import { projects } from "../src/data/profile.js";
+import { MERGED_URL, pickMerged } from "../src/data/merged.js";
 
 const USER = "AadiSharma49";
 const OUT = new URL("../src/data/live.js", import.meta.url);
@@ -36,10 +37,7 @@ async function isUp(url) {
 const npmProject = projects.find((p) => p.npm);
 const [repos, merged, npmInfo, up] = await Promise.all([
   getJson(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, { headers }),
-  getJson(
-    `https://api.github.com/search/issues?q=${encodeURIComponent(`author:${USER} type:pr is:merged -user:${USER}`)}&per_page=50&sort=created`,
-    { headers },
-  ),
+  getJson(MERGED_URL, { headers }).then(pickMerged),
   getJson(`https://registry.npmjs.org/${npmProject.npm.replace("/", "%2F")}/latest`).catch(() => null),
   Promise.all(projects.map(async (p) => [p.id, await isUp(p.url)])).then(Object.fromEntries),
 ]);
@@ -69,15 +67,7 @@ const data = {
       url: r.html_url,
       pushed: day(r.pushed_at),
     })),
-  merged: {
-    count: merged.total_count,
-    items: merged.items.slice(0, 6).map((i) => ({
-      title: i.title,
-      repo: i.repository_url.split("/").slice(-2).join("/"),
-      url: i.html_url,
-      merged: day(i.pull_request?.merged_at),
-    })),
-  },
+  merged,
 };
 
 const previous = await readFile(OUT, "utf8")

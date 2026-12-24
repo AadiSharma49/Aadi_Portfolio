@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import '../styles/network.css'
-import { experience, projects, skills } from '../data/profile.js'
+import { experience, projects, skills, usedIn } from '../data/profile.js'
 import { handleRpc, matchSkills } from '../agent/mcp.js'
 import { niceDate, useMedia } from '../lib/ui.jsx'
 
@@ -11,7 +11,7 @@ const short = (org) => org.split(' ')[0]
 // Every link is real: it comes from the same matcher the server uses.
 const known = matchSkills(skills.map((s) => s.name)).results
 const proof = skills.flatMap((s, i) => [
-  ...projects.filter((p) => p.stack.includes(s.id)).map((p) => [`p:${p.id}`, `s:${s.id}`]),
+  ...usedIn(s.id).map((p) => [`p:${p.id}`, `s:${s.id}`]),
   ...known[i].experience.map((org) => [`j:${org}`, `s:${s.id}`]),
 ])
 const LINKS = [['agent', 'server'], ...TOOLS.map((t) => ['server', `t:${t}`]), ...proof]
@@ -61,7 +61,7 @@ function trace(tool, answer) {
       for (const f of from) links.push([via, f], [f, `s:${skillId(r.skill)}`])
     }
   } else if (tool === 'get_project') {
-    links.push([via, `p:${answer.id}`], ...answer.stack.map((name) => [`p:${answer.id}`, `s:${skillId(name)}`]))
+    links.push([via, `p:${answer.id}`], ...[...answer.stack, ...(answer.builtWith ?? [])].map((name) => [`p:${answer.id}`, `s:${skillId(name)}`]))
   } else if (tool === 'get_improvements') {
     links.push(...[...new Set(Object.values(answer.names))].map((id) => [via, `s:${id}`]))
   } else {

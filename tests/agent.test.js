@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { test } from 'node:test'
-import { agentFiles, bitsSource, fromBits, profileBits, skillMatrix } from '../src/agent/formats.js'
+import { agentFiles, bitsSource, fromBits, profileBits, profileJson, skillMatrix } from '../src/agent/formats.js'
 import { handleRpc, matchSkills } from '../src/agent/mcp.js'
-import { person, projects, skills } from '../src/data/profile.js'
+import { person, projects, skills, usedBy } from '../src/data/profile.js'
 import live from '../src/data/live.js'
+import { pickMerged } from '../src/data/merged.js'
 import handler from '../api/mcp.js'
 import { judge } from '../src/agent/learn.js'
 import { findSkill } from '../src/agent/match.js'
@@ -17,11 +18,11 @@ const rpc = (method, params, id = 1) => handleRpc({ jsonrpc: '2.0', id, method, 
 test('every stack entry is a known skill, and skill ids are unique', () => {
   const ids = skills.map((s) => s.id)
   assert.equal(new Set(ids).size, ids.length)
-  for (const p of projects) for (const s of p.stack) assert.ok(ids.includes(s), `${p.id}: ${s}`)
+  for (const p of projects) for (const s of usedBy(p)) assert.ok(ids.includes(s), `${p.id}: ${s}`)
 })
 
 test('every image and file the profile names exists', () => {
-  const files = [person.resume, '/og.png', '/mark.svg', '/media/orbit.mp4', '/media/orbit.webp', '/media/cities.mp4', '/media/cities.webp', '/space/stars.svg', '/media/key-1.wav', '/media/key-2.wav', '/media/key-3.wav', ...projects.flatMap((p) => [p.image, p.phone, p.icon])]
+  const files = [person.resume, '/og.png', '/mark.svg', '/media/key-1.wav', '/media/key-2.wav', '/media/key-3.wav', ...projects.flatMap((p) => [p.image, p.phone, p.icon])]
   for (const f of files) assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), f)
 })
 
@@ -30,11 +31,19 @@ test('live data covers every project', () => {
   assert.match(live.checked, /^\d{4}-\d\d-\d\d$/)
 })
 
+test('the pull request merged last comes first, even if it was opened long ago', () => {
+  const pr = (n, merged_at) => ({ title: `PR ${n}`, html_url: `https://github.com/a/b/pull/${n}`, repository_url: 'https://api.github.com/repos/a/b', pull_request: { merged_at } })
+  const { count, items } = pickMerged({ total_count: 3, items: [pr(3, '2026-12-01T00:00:00Z'), pr(1, '2026-12-23T18:10:42Z'), pr(2, '2026-12-23T09:00:00Z')] })
+  assert.equal(count, 3)
+  assert.deepEqual(items.map((i) => i.title), ['PR 1', 'PR 2', 'PR 3'])
+  assert.deepEqual(items[0], { title: 'PR 1', repo: 'a/b', url: 'https://github.com/a/b/pull/1', merged: '2026-12-23' })
+})
+
 test('matrix bits agree with the project stacks', () => {
   const { columns, rows } = skillMatrix()
   rows.forEach((r, i) => {
     assert.equal(r.bits.length, columns.length)
-    assert.equal(r.bits.reduce((a, b) => a + b), projects[i].stack.length)
+    assert.equal(r.bits.reduce((a, b) => a + b), usedBy(projects[i]).length)
   })
 })
 
@@ -119,4 +128,11 @@ test('festivals start on their day only', () => {
   const on = (y, m, d) => festivalOn(new Date(y, m - 1, d, 12))
   assert.deepEqual([on(2027, 1, 1), on(2027, 1, 26), on(2027, 3, 22), on(2027, 10, 29), on(2027, 12, 25)], ['newyear', 'republic', 'holi', 'diwali', 'christmas'])
   assert.deepEqual([on(2027, 1, 2), on(2027, 3, 21), on(2028, 3, 22), on(2026, 12, 23)], [null, null, null, null])
+})
+
+test('AI tools are kept apart from the stack, and agents can ask about them', () => {
+  const kinfold = profileJson().projects.find((p) => p.id === 'kinfold')
+  assert.deepEqual(kinfold.builtWith, ['Claude Code', 'OpenCode'])
+  assert.ok(!kinfold.stack.includes('Claude Code'))
+  assert.deepEqual(matchSkills(['Codex']).results[0].projects, ['Preflight', 'Sentinel'])
 })

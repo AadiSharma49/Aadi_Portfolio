@@ -1,11 +1,10 @@
-/* The MCP demo. Shared by Modern and Machine; each edition sets --net and --net-pulse. */
-.net { --net: currentColor; --net-pulse: #f0714c; }
+/* The MCP demo. The page sets --net, --net-pulse, --net-back and --net-field. */
 .net-ask label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
 .net-ask > div { display: flex; max-width: 40rem; }
 .net-ask input { flex: 1; min-width: 0; padding: 0.75rem 0.9rem; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-right: 0; background: var(--net-field); border-radius: 0; color: inherit; }
 .net-ask button { border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: none; min-height: 40px; padding: 0.4rem 1rem; color: inherit; }
 .net-ask button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
-.net-ask button[type="submit"] { background: var(--net-pulse); border-color: var(--net-pulse); color: #1d0e12; font-weight: 650; padding-inline: 1.5rem; }
+.net-ask button[type="submit"] { background: var(--fill); border-color: var(--fill); color: #fff; font-weight: 600; padding-inline: 1.5rem; }
 .net-ask > p { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0 0; max-width: none; }
 .net-map { display: block; width: 100%; height: auto; margin: 1.5rem 0 1rem; overflow: visible; }
 .net-map path { fill: none; }

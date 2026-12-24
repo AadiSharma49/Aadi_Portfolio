@@ -1,23 +1,27 @@
 /* Festival colours sit on top of either theme. The show itself is drawn in lib/FestivalShow.jsx. */
 .festival { position: fixed; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }
-.festival-card { position: fixed; right: 16px; bottom: 96px; z-index: 12; display: flex; align-items: center; gap: 1rem; max-width: calc(100vw - 32px); padding: 0.7rem 0.7rem 0.7rem 1.1rem; background: #14090c; color: #f4eeef; border-left: 5px solid var(--festival); font: 400 1rem/1.4 "Hanken Grotesk Variable", system-ui, sans-serif; }
+.festival-card { position: fixed; right: 16px; bottom: 96px; z-index: 12; display: flex; align-items: center; gap: 1rem; max-width: calc(100vw - 32px); padding: 0.7rem 0.8rem 0.7rem 1.4rem; background: #17191c; color: #ecedee; border-radius: 20px; box-shadow: inset 5px 0 0 var(--festival), 0 12px 40px rgb(0 0 0 / 0.3); font: 400 1rem/1.4 var(--text); }
 .festival-card b, .festival-card span { display: block; }
 .festival-card b { font-size: 1.125rem; }
 /* The note leaves after a while, and the card gets small. */
 .festival-card span { overflow: hidden; animation: note-out 0.5s 9s both; }
 @keyframes note-out { from { max-height: 4rem; } to { max-height: 0; } }
-.festival-card button { flex: none; min-height: 40px; padding: 0 0.9rem; border: 1px solid rgb(255 255 255 / 0.45); background: none; color: inherit; }
-.festival-card button:hover { background: rgb(255 255 255 / 0.14); }
+.festival-card button { flex: none; min-height: 40px; padding: 0 0.9rem; border: 0; border-radius: 99px; background: rgb(255 255 255 / 0.18); color: inherit; }
+.festival-card button:hover { background: rgb(255 255 255 / 0.3); }
 .festival-card :focus-visible { outline: 3px solid var(--festival); outline-offset: 2px; }
 html[data-festival="newyear"] { --festival: #ffc454; }
 html[data-festival="republic"] { --festival: #ff9933; }
 html[data-festival="holi"] { --festival: #ec1c78; }
 html[data-festival="diwali"] { --festival: #ffaa3c; }
 html[data-festival="christmas"] { --festival: #e23636; }
-html[data-festival="republic"] .modern { --hero: #0b1a3a; --close: #0d3a1c; --accent: #137a10; --on-accent: #fff; }
-html[data-festival="holi"] .modern { --hero: #5b0f55; --close: #0b4a63; --accent: #c2156a; --on-accent: #fff; }
-html[data-festival="diwali"] .modern { --hero: #2a0d3a; --close: #54210a; --accent: #a8480f; --on-accent: #fff; }
-html[data-festival="christmas"] .modern { --hero: #0c2b1d; --close: #5a1018; --accent: #b3202a; --on-accent: #fff; }
-html[data-festival="newyear"] .modern { --hero: #0b1030; --close: #35230a; --accent: #8a5a00; --on-accent: #fff; }
+/* The accent follows the festival: a deep shade on white, a bright one on dark. */
+html[data-festival="republic"] { --accent: #a04a00; --fill: #a04a00; }
+html[data-festival="holi"] { --accent: #b8125f; --fill: #b8125f; }
+html[data-festival="diwali"] { --accent: #9c4708; --fill: #9c4708; }
+html[data-festival="christmas"] { --accent: #a81c26; --fill: #a81c26; }
+html[data-festival="newyear"] { --accent: #805400; --fill: #805400; }
+html[data-festival][data-theme="dark"] { --accent: var(--festival); }
+html[data-festival="holi"][data-theme="dark"] { --accent: #ff7db5; }
+html[data-festival="christmas"][data-theme="dark"] { --accent: #ff8a8a; }
 @media (max-width: 720px) { .festival-card { left: 12px; right: 12px; bottom: 76px; justify-content: space-between; } }
 @media print { .festival, .festival-card { display: none; } }

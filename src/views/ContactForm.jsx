@@ -1,16 +1,8 @@
 import { useState } from 'react'
-import emailjs from '@emailjs/browser'
 import { person } from '../data/profile.js'
+import { problems } from '../lib/contact.js'
 
-const EMPTY = { name: '', email: '', message: '' }
-
-function problems({ name, email, message }) {
-  const e = {}
-  if (!name.trim()) e.name = 'Add your name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) e.email = 'Add an email address I can reply to.'
-  if (!message.trim()) e.message = 'Write a message first.'
-  return e
-}
+const EMPTY = { name: '', email: '', message: '', trap: '' }
 
 export default function ContactForm() {
   const [form, setForm] = useState(EMPTY)
@@ -27,7 +19,8 @@ export default function ContactForm() {
     if (first) return e.currentTarget.elements[first].focus()
     setStatus('sending')
     try {
-      await emailjs.send('service_pr0rzvk', 'template_235nxyw', form, 'gODPsKelZpUNOHhBD')
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(form) })
+      if (!res.ok) throw new Error(res.status)
       setForm(EMPTY)
       setStatus('sent')
     } catch {
@@ -46,6 +39,7 @@ export default function ContactForm() {
       <p><label htmlFor="contact-name">Name</label><input {...field('name')} autoComplete="name" />{error('name')}</p>
       <p><label htmlFor="contact-email">Email</label><input {...field('email')} type="email" autoComplete="email" />{error('email')}</p>
       <p className="wide"><label htmlFor="contact-message">Message</label><textarea {...field('message')} rows="5" />{error('message')}</p>
+      <p className="sr-only" aria-hidden="true"><label htmlFor="contact-trap">Leave this empty</label><input id="contact-trap" name="trap" value={form.trap} onChange={change} tabIndex="-1" autoComplete="off" /></p>
       <div className="wide form-end">
         <button type="submit" className="btn" disabled={status === 'sending'}>{status === 'sending' ? 'Sending' : 'Send message'}</button>
         <span role="status">

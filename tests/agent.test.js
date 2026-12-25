@@ -10,6 +10,8 @@ import handler from '../api/mcp.js'
 import { judge } from '../src/agent/learn.js'
 import { findSkill } from '../src/agent/match.js'
 import learned from '../src/data/learned.js'
+import { receive } from '../src/lib/contact.js'
+import { letter, sendWith } from '../src/lib/mail.js'
 import { festivalOn } from '../src/lib/festival.js'
 import { loadPosts, parsePost } from '../src/blog/load.js'
 
@@ -135,4 +137,26 @@ test('AI tools are kept apart from the stack, and agents can ask about them', ()
   assert.deepEqual(kinfold.builtWith, ['Claude Code', 'OpenCode'])
   assert.ok(!kinfold.stack.includes('Claude Code'))
   assert.deepEqual(matchSkills(['Codex']).results[0].projects, ['Preflight', 'Sentinel'])
+})
+
+test('contact form: sends good messages, refuses bad ones, and says when sending failed', async () => {
+  const good = { name: 'Asha', email: 'asha@example.com', message: 'Hello' }
+  const sent = []
+  const post = (body, ip = Math.random().toString(), extra) => receive(body, { ip, send: async (m) => { sent.push(m) }, ...extra })
+  assert.equal(await post(good), 200)
+  assert.deepEqual(sent, [good])
+  for (const bad of [null, 'x', {}, { ...good, name: 5 }, { ...good, name: ' ' }, { ...good, email: 'a@b.co,c' }, { ...good, email: 'a@b.co\nBcc: x@y.zz' }, { ...good, message: 'x'.repeat(5001) }, { ...good, trap: 'bot' }]) {
+    assert.equal(await post(bad), 400)
+  }
+  assert.equal(sent.length, 1)
+  for (const want of [200, 200, 200, 429]) assert.equal(await post(good, 'same', { now: 1e12 }), want)
+  assert.equal(await post(good, 'same', { now: 1e12 + 11 * 60_000 }), 200)
+  // Without the password it must fail out loud, so the page shows my email address.
+  const { error } = console
+  console.error = () => {}
+  assert.equal(await receive(good, { ip: 'none', send: sendWith(undefined) }), 502)
+  console.error = error
+  const mail = letter({ ...good, name: 'A' })
+  assert.equal(mail.to, person.email)
+  assert.equal(mail.replyTo.address, good.email)
 })

@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { agentFiles, jsonLd, llmsTxt } from './src/agent/formats.js'
 import { handleRpc } from './src/agent/mcp.js'
+import { receive } from './src/lib/contact.js'
+import { sendWith } from './src/lib/mail.js'
 import { loadPosts, POSTS_DIR } from './src/blog/load.js'
 import { blogPages, rss } from './src/blog/pages.js'
 import { SITE } from './src/data/profile.js'
@@ -11,8 +13,8 @@ import { SITE } from './src/data/profile.js'
 const TYPES = { json: 'application/json', xml: 'application/xml', txt: 'text/plain' }
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
-// On Vercel api/mcp.js answers this. Here, `npm run dev` and `npm run preview` do.
-const localMcp = (server) => {
+// On Vercel the files in api/ answer these. Here, `npm run dev` and `npm run preview` do.
+const localApi = (server) => {
   server.middlewares.use('/api/mcp', async (req, res) => {
     let body = ''
     for await (const part of req) body += part
@@ -20,6 +22,15 @@ const localMcp = (server) => {
     try { reply = handleRpc(JSON.parse(body)) } catch { res.statusCode = 400 }
     res.setHeader('Content-Type', 'application/json')
     res.end(JSON.stringify(reply ?? null))
+  })
+  server.middlewares.use('/api/contact', async (req, res) => {
+    let body = ''
+    for await (const part of req) body += part
+    try { body = JSON.parse(body) } catch { body = null }
+    const { GMAIL_APP_PASSWORD } = loadEnv('', process.cwd(), 'GMAIL_')
+    res.statusCode = await receive(body, { ip: 'local', send: sendWith(GMAIL_APP_PASSWORD) })
+    res.setHeader('Content-Type', 'application/json')
+    res.end(JSON.stringify({ ok: res.statusCode === 200 }))
   })
 }
 
@@ -80,5 +91,5 @@ const blog = () => ({
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), agentReadable(), blog(), { name: 'local-mcp', configureServer: localMcp, configurePreviewServer: localMcp }],
+  plugins: [react(), agentReadable(), blog(), { name: 'local-api', configureServer: localApi, configurePreviewServer: localApi }],
 })

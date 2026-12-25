@@ -59,6 +59,13 @@ read the log with the `get_improvements` tool. `node research/experiment.mjs` re
 `npm run week` writes a post about the last seven days from public GitHub activity, at most once a week and only if something
 happened. Both run in the daily workflow. To stop a weekly post from showing, delete its file or add `draft: true`.
 
+## Contact form
+
+The form posts to `api/contact.js`, which sends the message from my Gmail to my Gmail with Nodemailer. No form service sits in between.
+It needs one secret, `GMAIL_APP_PASSWORD`: a Google app password (Google Account, Security, 2-Step Verification, App passwords).
+Set it in Vercel under Settings, Environment Variables, then redeploy. To try it on this machine, put it in `.env.local`, which git ignores.
+Changing the Google password cancels app passwords, so make a new one after that. If sending fails, the page shows my email address.
+
 ## Festivals
 
 New Year, Republic Day, Holi, Diwali and Christmas each have a look that starts after 20 seconds on the day. See one any time with

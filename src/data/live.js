@@ -34,8 +34,15 @@ export default {
     }
   },
   "npmVersion": "0.1.0",
-  "publicRepos": 46,
+  "publicRepos": 47,
   "more": [
+    {
+      "name": "pakka baat",
+      "description": "Records a spoken deal in Hindi or Tamil and writes down what was actually agreed.",
+      "language": "Python",
+      "url": "https://github.com/AadiSharma49/pakka-baat",
+      "pushed": "2026-12-26"
+    },
     {
       "name": "VibeMeet",
       "description": "VibeMeet, a real-time collaboration platform with AI-powered features designed to improve how teams communicate and make decisions.",

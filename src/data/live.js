@@ -66,8 +66,14 @@ export default {
     }
   ],
   "merged": {
-    "count": 11,
+    "count": 12,
     "items": [
+      {
+        "title": "feat(mcp): add aadi-portfolio MCP server (external, opt-in)",
+        "repo": "hashgraph-online/hol-guard",
+        "url": "https://github.com/hashgraph-online/hol-guard/pull/11078",
+        "merged": "2026-12-26"
+      },
       {
         "title": "fix(server): push to the PR's own branch instead of a new one on origin",
         "repo": "bottomless/agent-duel",
@@ -97,12 +103,6 @@ export default {
         "repo": "bidyut26maji/FoodSaver",
         "url": "https://github.com/bidyut26maji/FoodSaver/pull/111",
         "merged": "2025-12-29"
-      },
-      {
-        "title": "Feature/wcs centralized error handler",
-        "repo": "abhishekkumar177/EDUPAGE",
-        "url": "https://github.com/abhishekkumar177/EDUPAGE/pull/34",
-        "merged": "2025-12-18"
       }
     ]
   }

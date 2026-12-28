@@ -27,7 +27,7 @@ export default {
       "language": "TypeScript"
     },
     "popsync": {
-      "up": false,
+      "up": true,
       "pushed": "2026-12-26",
       "stars": 0,
       "language": "JavaScript"

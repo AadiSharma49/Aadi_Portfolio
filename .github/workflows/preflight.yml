@@ -1,0 +1,19 @@
+# My own tool, Preflight: when a pull request changes a dependency, it comments which lines would break.
+name: Preflight
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: AadiSharma49/preflight@main
+        with:
+          token: ${{ github.token }}

@@ -27,6 +27,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # My own repos that I starred on GitHub become projects. Must not stop the refresh.
+      - run: npm run starred
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run refresh
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -44,7 +49,7 @@ jobs:
       - run: npm run build
       - name: Commit if something changed
         run: |
-          git add src/data/live.js src/data/learned.js content/blog
+          git add src/data/live.js src/data/learned.js src/data/starred.js content/blog public/work
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0

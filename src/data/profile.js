@@ -1,6 +1,8 @@
 // The one place to edit. Both views of the site (human and agent),
 // llms.txt, profile.json, the skill matrix and the MCP endpoint read from here.
 
+import starred from "./starred.js";
+
 export const SITE = "https://aadi-dev-aadisharma49s-projects.vercel.app";
 
 export const person = {
@@ -22,7 +24,29 @@ export const person = {
 
 // `stack` is what the app runs on, `tools` are the AI tools I used while building it.
 // Both must match a skill `id` below; the matrix is built from them.
-export const projects = [
+export const mine = [
+  {
+    id: "onetake",
+    name: "OneTake",
+    kind: "Video recorder that fits your time limit",
+    status: "Live",
+    line: "Record once, and it fits the time limit.",
+    description:
+      "Some applications want a video under 3 minutes that covers certain points. You give OneTake the points and the limit, then just talk. It ticks off each point as you say it. Miss one and you record only that part. Then it cuts the video down to fit.",
+    points: [
+      "It cuts filler words and long pauses first. If the video is still too long it trims from the end, but never the parts that cover your points.",
+      "Checking which points you said is my own word matching, not an AI call. Gemini is only there if you want help writing the points and script.",
+      "The Next.js app decides the cuts, and a Python worker does the video work with FFmpeg. The jobs go through Redis.",
+      "You also get subtitles, chapters, your speaking speed and filler count, and a short highlight video.",
+    ],
+    stack: ["typescript", "python", "react", "nextjs", "tailwind", "postgresql", "prisma", "redis", "gemini", "docker"],
+    tools: ["claudecode"],
+    url: "https://onetake-blond.vercel.app/",
+    repo: "onetake",
+    image: "/work/onetake.webp",
+    phone: "/work/onetake-phone.webp",
+    icon: "/work/icons/onetake.webp",
+  },
   {
     id: "mnemo",
     name: "Mnemo",
@@ -130,6 +154,11 @@ export const projects = [
     icon: "/work/icons/popsync.webp",
   },
 ];
+
+// The ones above are written by hand. After them come my own repos that I starred on GitHub,
+// added by scripts/starred.mjs. Writing one here by hand replaces its automatic version.
+const written = new Set(mine.map((p) => p.repo.toLowerCase()));
+export const projects = [...mine, ...starred.filter((p) => !written.has(p.repo.toLowerCase()))];
 
 export const experience = [
   {

@@ -5,7 +5,7 @@ import { Logo } from '../lib/logos.jsx'
 
 const Out = (props) => <a target="_blank" rel="noreferrer" {...props} />
 // Each project's own colour, only used behind its pictures.
-const COLOUR = { mnemo: '#5468ad', preflight: '#d0691d', kinfold: '#a9773f', sentinel: '#e39a2b', popsync: '#7a63f2' }
+const COLOUR = { mnemo: '#5468ad', preflight: '#d0691d', kinfold: '#a9773f', sentinel: '#e39a2b', popsync: '#7a63f2', onetake: '#e8362b' }
 
 // Like the Mac Dock: icons grow as the pointer gets close.
 function DockIcon({ p, pointer }) {
@@ -28,7 +28,7 @@ function DockIcon({ p, pointer }) {
 export function Dock() {
   const pointer = useMotionValue(Infinity)
   return (
-    <ol className="dock" aria-label="My projects" onPointerMove={(e) => e.pointerType === 'mouse' && pointer.set(e.clientX)} onPointerLeave={() => pointer.set(Infinity)}>
+    <ol className="dock" style={{ '--n': projects.length }} aria-label="My projects" onPointerMove={(e) => e.pointerType === 'mouse' && pointer.set(e.clientX)} onPointerLeave={() => pointer.set(Infinity)}>
       {projects.map((p) => <DockIcon key={p.id} p={p} pointer={pointer} />)}
     </ol>
   )
@@ -38,16 +38,16 @@ const Project = ({ p, first }) => (
   <article id={p.id} className="project">
     <div className="project-text">
       <h3>{p.name}</h3>
-      <p className="project-line">{p.line}</p>
+      {p.line && <p className="project-line">{p.line}</p>}
       <p>{p.description}</p>
       <p className="actions"><Out className="btn" href={p.url}>Open {p.name}</Out><Out href={`${person.links.github}/${p.repo}`} aria-label={`Code of ${p.name}`}>Code</Out></p>
-      <details>
+      {p.points.length > 0 && <details>
         <summary>How I built it</summary>
         <ul>{p.points.map((t) => <li key={t}>{t}</li>)}</ul>
-      </details>
+      </details>}
     </div>
     <figure>
-      <Out className="shots" href={p.url} aria-label={`Open ${p.name}`} style={{ '--own': COLOUR[p.id] }}>
+      <Out className="shots" href={p.url} aria-label={`Open ${p.name}`} style={{ '--own': COLOUR[p.id] ?? '#5b6b86' }}>
         <img src={p.image} width="1600" height="749" alt={`${p.name} on a computer`} loading={first ? 'eager' : 'lazy'} />
         <img src={p.phone} width="520" height="1125" alt={`${p.name} on a phone`} loading="lazy" />
       </Out>

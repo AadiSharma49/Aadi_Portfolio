@@ -191,7 +191,7 @@
 @media (max-width: 560px) {
   .switch button { padding: 0 0.8rem; }
   .dock { gap: 0.5rem; height: 74px; padding: 0 10px 10px; }
-  .dock a { width: min(52px, 13.4vw) !important; height: min(52px, 13.4vw) !important; }
+  .dock a { --size: min(52px, (100vw - 56px - (var(--n) - 1) * 8px) / var(--n)); width: var(--size) !important; height: var(--size) !important; }
   .now > div { grid-template-columns: 6.6rem 1fr; gap: 1rem; }
   .site .files a, .site .files.two a { grid-template-columns: 1fr; }
   .files:not(.two) span:last-child { text-align: left; }

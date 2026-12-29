@@ -47,6 +47,11 @@ Key sound "Slow MacBook keyboard #2" by Joseph Sardin,
 New public repositories with a real description and newly merged pull requests appear without any editing.
 Merged pull requests are also looked up on GitHub when someone opens the page (`src/lib/fresh.js`), so a new one shows right away.
 
+**To add a new project, star my own repo on GitHub.** `scripts/starred.mjs` turns it into a project: text from the description and README,
+the stack from its code, and new screenshots of the site. The repo needs a website link, and only stars since 23 December 2026 count.
+Removing the star removes the project. To write better text, add it to `mine` in `src/data/profile.js`, and that version is used instead.
+Locally: `npm run starred` (set `BROWSER_CHANNEL=msedge` if Chrome isn't installed).
+
 Run it by hand with `npm run refresh`, or from the Actions tab.
 
 ## How it improves itself

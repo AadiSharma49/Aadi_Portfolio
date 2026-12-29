@@ -34,7 +34,7 @@ function layout(tall) {
   put('agent', 0, 0.5)
   put('server', 0.17, 0.5)
   TOOLS.forEach((t, i) => put(`t:${t}`, tall && i === 3 ? 0.27 : 0.34, [0.5, 0.14, 0.86, tall ? 0.2 : 0.32][i]))
-  projects.forEach((p, i) => put(`p:${p.id}`, 0.53 + (i % 2) * 0.03, 0.04 + i * 0.23))
+  projects.forEach((p, i) => put(`p:${p.id}`, 0.53 + (i % 2) * 0.03, 0.04 + i * (0.92 / Math.max(projects.length - 1, 1))))
   experience.forEach((e, i) => put(`j:${e.org}`, 0.67 + (i % 2) * 0.03, 0.155 + i * 0.23))
   skills.forEach((s, i) => {
     const row = i % 3

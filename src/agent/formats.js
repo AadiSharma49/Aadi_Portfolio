@@ -103,7 +103,7 @@ export const fromBits = (bits) =>
 
 export const bitsSource = () =>
   `${person.name}. ${person.role}. ${person.location}. ${person.email}. ` +
-  projects.map((p) => `${p.name}: ${p.line}`).join(" ");
+  projects.map((p) => `${p.name}: ${p.line || p.description}`).join(" ");
 
 export function profileBits() {
   const bytes = toBits(bitsSource());

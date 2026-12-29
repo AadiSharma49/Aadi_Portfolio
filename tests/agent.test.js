@@ -4,6 +4,8 @@ import { test } from 'node:test'
 import { agentFiles, bitsSource, fromBits, profileBits, profileJson, skillMatrix } from '../src/agent/formats.js'
 import { handleRpc, matchSkills } from '../src/agent/mcp.js'
 import { person, projects, skills, usedBy } from '../src/data/profile.js'
+import starred from '../src/data/starred.js'
+import { problem, readReadme, stackOf, toProject } from '../scripts/star.mjs'
 import live from '../src/data/live.js'
 import { pickMerged } from '../src/data/merged.js'
 import handler from '../api/mcp.js'
@@ -26,6 +28,29 @@ test('every stack entry is a known skill, and skill ids are unique', () => {
 test('every image and file the profile names exists', () => {
   const files = [person.resume, '/og.png', '/mark.svg', '/media/key-1.wav', '/media/key-2.wav', '/media/key-3.wav', ...projects.flatMap((p) => [p.image, p.phone, p.icon])]
   for (const f of files) assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), f)
+})
+
+test('a repo I star becomes a project, and other stars do not', () => {
+  const repo = { name: 'my-tool', owner: { login: 'AadiSharma49' }, homepage: 'https://my-tool.dev', description: null }
+  const star = (r = {}, starred_at = '2026-12-26T00:00:00Z') => problem({ starred_at, repo: { ...repo, ...r } }, 'AadiSharma49')
+  assert.equal(star(), null)
+  for (const r of [{ owner: { login: 'someone' } }, { homepage: null }, { homepage: 'javascript:alert(1)' }, { fork: true }, { private: true }]) assert.ok(star(r), JSON.stringify(r))
+  assert.ok(star({}, '2026-03-19T00:00:00Z'))
+
+  const readme = '# My Tool\n\n[![CI](https://x.y/b.svg)](https://x.y)\n\nIt finds **slow** pages on your [site](https://x.y). It also tells you why.\n\n## Features\n\n- Checks every page in one run\n- Works in GitHub Actions too\n\n## Install\n\n- npm install my-tool please\n'
+  const p = toProject({ repo, readme, languages: { TypeScript: 9000, JavaScript: 40, Dockerfile: 5 }, packageJson: { dependencies: { next: '1', constructor: '1' } }, requirements: 'psycopg[binary]==3.2\n# x' })
+  assert.deepEqual([p.id, p.name, p.line, p.description], ['my-tool', 'My Tool', 'It finds slow pages on your site.', 'It also tells you why.'])
+  assert.deepEqual(p.points, ['Checks every page in one run', 'Works in GitHub Actions too'])
+  assert.deepEqual(p.stack, ['typescript', 'docker', 'nextjs', 'postgresql'])
+  assert.equal(toProject({ repo, readme: '# My Tool' }), null)
+  assert.deepEqual(readReadme(), { about: '', points: [] })
+  assert.deepEqual(stackOf({}), [])
+})
+
+test('writing a project by hand replaces its automatic version', () => {
+  assert.equal(new Set(projects.map((p) => p.repo.toLowerCase())).size, projects.length)
+  assert.equal(new Set(projects.map((p) => p.id)).size, projects.length)
+  for (const s of starred) assert.ok(projects.some((p) => p.repo === s.repo))
 })
 
 test('live data covers every project', () => {
@@ -80,7 +105,7 @@ test('MCP: errors are reported, not thrown', () => {
 test('match_skills gives evidence and does not invent skills', () => {
   const { matched, results } = matchSkills(['Postgres', 'node.js', 'C++', 'C', 'Kubernetes', 'java', 'constructor', ''])
   assert.equal(matched, 3)
-  assert.deepEqual(results[0].projects, ['Mnemo', 'Kinfold'])
+  assert.deepEqual(results[0].projects, ['OneTake', 'Mnemo', 'Kinfold'])
   assert.deepEqual(results.map((r) => r.listed), [true, true, true, false, false, false, false, false])
   assert.deepEqual(matchSkills(['MongoDB']).results[0].experience, ['Bottomless (agent-duel)'])
 })

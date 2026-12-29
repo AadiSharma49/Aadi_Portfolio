@@ -49,6 +49,9 @@ coverage
 *.[wW][aA][vV]
 *.[mM]4[aA]
 
+# Pictures the starred-project updater takes are part of the site.
+!/public/work/auto/*
+
 # Old files the site doesn't use
 /src/assets/
 /public/Logo.svg

@@ -37,6 +37,12 @@ export default {
       "pushed": "2026-12-26",
       "stars": 0,
       "language": "JavaScript"
+    },
+    "aadi-portfolio": {
+      "up": true,
+      "pushed": "2026-12-29",
+      "stars": 2,
+      "language": "JavaScript"
     }
   },
   "npmVersion": "0.1.0",

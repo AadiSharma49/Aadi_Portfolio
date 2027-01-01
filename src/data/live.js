@@ -40,7 +40,7 @@ export default {
     },
     "aadi-portfolio": {
       "up": true,
-      "pushed": "2026-12-31",
+      "pushed": "2027-01-01",
       "stars": 2,
       "language": "JavaScript"
     }
@@ -85,8 +85,14 @@ export default {
     }
   ],
   "merged": {
-    "count": 12,
+    "count": 13,
     "items": [
+      {
+        "title": "feat(arena): make it obvious when an agent is waiting for your answer",
+        "repo": "bottomless/agent-duel",
+        "url": "https://github.com/bottomless/agent-duel/pull/527",
+        "merged": "2027-01-01"
+      },
       {
         "title": "feat(mcp): add aadi-portfolio MCP server (external, opt-in)",
         "repo": "hashgraph-online/hol-guard",
@@ -116,12 +122,6 @@ export default {
         "repo": "Muskan121622/expiry-shine-dash",
         "url": "https://github.com/Muskan121622/expiry-shine-dash/pull/13",
         "merged": "2026-01-03"
-      },
-      {
-        "title": "Add centralized API response & error handling middleware (backend)",
-        "repo": "bidyut26maji/FoodSaver",
-        "url": "https://github.com/bidyut26maji/FoodSaver/pull/111",
-        "merged": "2025-12-29"
       }
     ]
   }
